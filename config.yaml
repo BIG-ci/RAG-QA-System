@@ -1,0 +1,22 @@
+# RAG系统配置文件
+ollama:
+  base_url: "http://localhost:11434"
+  llm_model: "qwen3:8b"              # 生成模型
+  embedding_model: "nomic-embed-text" # 向量模型
+
+chunking:
+  chunk_size: 500
+  chunk_overlap: 50
+  separators: ["\n\n", "\n", "。", "！", "？", "；", "，", " ", ""]
+
+retrieval:
+  top_k: 5
+  collection_name: "rag_knowledge"
+
+rerank:
+  enabled: true
+  top_n: 3
+
+paths:
+  data_dir: "./data"
+  persist_dir: "./chroma_db"
